@@ -5,8 +5,7 @@ import wellGauge from "@/assets/well-gauge.jpg";
 // All page copy lives here so it can be edited without touching layout code.
 // Voice rules: plain words, short sentences, sentence case. See the brand brief.
 
-// TODO: replace with your real contact address.
-export const CONTACT_EMAIL = "hello@example.com";
+export const CONTACT_EMAIL = "contact@expeditionlabs.us";
 
 export const nav = [
   { href: "#sectors", label: "What we build" },
