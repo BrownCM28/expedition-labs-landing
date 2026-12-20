@@ -1,5 +1,6 @@
 import Image from "next/image";
 import cocoaFarm from "@/assets/cocoa-farm.jpg";
+import heroCoast from "@/assets/hero-coast.jpg";
 import {
   CONTACT_EMAIL,
   buildRules,
@@ -16,17 +17,15 @@ export function Hero() {
   return (
     <section className="split hero" id="top">
       <div className="split-media">
-        <div className="monitor" aria-hidden="true">
-          <div className="monitor-screen">
-            <TerrainArt variant={{ kind: "hero" }} />
-            <div className="screen-status">Offline · 14 records sealed · sync on signal</div>
-            <ul className="screen-legend">
-              <li><span className="dot dot-navy" />Records kept</li>
-              <li><span className="dot dot-red" />No records yet</li>
-              <li><span className="dot dot-white" />Field site</li>
-            </ul>
-          </div>
-        </div>
+        <Image
+          className="hero-photo"
+          src={heroCoast}
+          alt="Palm trees on a quiet beach, with people sitting by the water."
+          placeholder="blur"
+          preload
+          fetchPriority="high"
+          sizes="(max-width: 960px) 100vw, 50vw"
+        />
       </div>
       <div className="split-copy">
         <Eyebrow>Expedition Labs</Eyebrow>
@@ -208,6 +207,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-contact">
           <Eyebrow light>Contact</Eyebrow>
+          <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           <Cta href={`mailto:${CONTACT_EMAIL}`} color="light">Write to us</Cta>
         </div>
       </div>

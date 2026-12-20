@@ -1,9 +1,7 @@
 // Procedural "unmeasured terrain" art: posterised value noise drawn as pixel
 // cells, with contour edges, stepped black print blocks and a mono label.
 
-export type ArtVariant =
-  | { kind: "hero" }
-  | { kind: "sector"; seed: number; tone: "light" | "heavy"; label?: string };
+export type ArtVariant = { kind: "sector"; seed: number; tone: "light" | "heavy"; label?: string };
 
 type ColorFor = (band: number, edge: boolean, r: number, x: number, y: number, v: number) => string;
 
@@ -153,42 +151,6 @@ function drawSector(canvas: HTMLCanvasElement, seed: number, tone: "light" | "he
   }
 }
 
-function drawHero(canvas: HTMLCanvasElement) {
-  const s = setup(canvas);
-  if (!s) return;
-  const { ctx, w, h } = s;
-  const region = makeNoise(99);
-  const cell = Math.max(3, Math.round(w / 220));
-  const blues = ["#2a5bc4", "#3466cf", "#2350b6", "#3a6ad6", "#2c5ec9"];
-  const { grid, cols, rows } = terrain(ctx, w, h, {
-    seed: 5,
-    cell,
-    scale: 0.0042,
-    bands: 12,
-    colorFor(b, edge, r, x, y, v) {
-      if (v < 0.46) return r < 0.02 ? "#0b1634" : "#060d24";
-      const unmeasured = region(x * cell * 0.006 + 40, y * cell * 0.006) > 0.66 && v > 0.52;
-      if (unmeasured) return edge ? "#7a221d" : r < 0.05 ? "#c2453c" : "#a8322d";
-      if (edge) return "#021b59";
-      return blues[b % blues.length];
-    },
-  });
-  const rand = mulberry32(31);
-  ctx.fillStyle = "#f2f2f2";
-  let placed = 0;
-  let tries = 0;
-  while (placed < 18 && tries < 800) {
-    tries++;
-    const gx = Math.floor(rand() * cols);
-    const gy = Math.floor(rand() * rows);
-    if (grid[gy][gx] > 0.52) {
-      ctx.fillRect(gx * cell, gy * cell, cell * 1.6, cell * 1.6);
-      placed++;
-    }
-  }
-}
-
 export function drawArt(canvas: HTMLCanvasElement, variant: ArtVariant) {
-  if (variant.kind === "hero") drawHero(canvas);
-  else drawSector(canvas, variant.seed, variant.tone, variant.label);
+  drawSector(canvas, variant.seed, variant.tone, variant.label);
 }
