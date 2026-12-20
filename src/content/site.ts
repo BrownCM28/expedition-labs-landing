@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import ledgerGrain from "@/assets/ledger-grain.jpg";
 import wellGauge from "@/assets/well-gauge.jpg";
+import gaugeRiver from "@/assets/gauge-river.jpg";
 
 // All page copy lives here so it can be edited without touching layout code.
 // Voice rules: plain words, short sentences, sentence case. See the brand brief.
@@ -75,6 +76,11 @@ export const sectors: Sector[] = [
     usedBy: "River basin authorities, weather services and disaster agencies",
     usedByLabel: "Built for",
     art: { seed: 74, tone: "light", label: "RIVER 2.41 M · RAIN 18 MM" },
+    photo: {
+      src: gaugeRiver,
+      alt: "A brown, fast river in flood, seen through trees.",
+      position: "50% 55%",
+    },
   },
 ];
 
