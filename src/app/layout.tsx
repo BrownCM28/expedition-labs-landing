@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/content/site";
 import type { Metadata } from "next";
 import { Doto, IBM_Plex_Mono, IBM_Plex_Serif, Instrument_Serif, Inter_Tight } from "next/font/google";
 import "./globals.css";
@@ -29,6 +30,8 @@ const doto = Doto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Expedition Labs — Software for the places no one has measured",
   description:
     "Expedition Labs builds offline software and data solutions for the places no one has measured.",

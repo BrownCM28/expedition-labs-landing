@@ -6,6 +6,7 @@ import gaugeRiver from "@/assets/gauge-river.jpg";
 // All page copy lives here so it can be edited without touching layout code.
 // Voice rules: plain words, short sentences, sentence case. See the brand brief.
 
+export const SITE_URL = "https://expeditionlabs.us";
 export const CONTACT_EMAIL = "contact@expeditionlabs.us";
 
 export const nav = [
